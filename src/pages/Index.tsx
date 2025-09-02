@@ -3,6 +3,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { ShoppingCart, Store, Star, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import farmerAmadou from "@/assets/farmer-amadou.jpg";
+import womanFatou from "@/assets/woman-fatou.jpg";
+import manMoussa from "@/assets/man-moussa.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -13,32 +16,35 @@ const Index = () => {
       location: "Thiès",
       text: "Grâce à Louma Link, j'ai vendu toute ma récolte de mil en moins d'une semaine !",
       rating: 5,
-      product: "Mil"
+      product: "Mil",
+      avatar: farmerAmadou
     },
     {
       name: "Fatou Seck", 
       location: "Kaolack",
       text: "Application très pratique pour trouver des produits frais près de chez moi.",
       rating: 5,
-      product: "Légumes"
+      product: "Légumes",
+      avatar: womanFatou
     },
     {
       name: "Moussa Ba",
       location: "Saint-Louis", 
       text: "Le système de traçabilité me rassure sur la qualité des produits.",
       rating: 5,
-      product: "Riz"
+      product: "Riz",
+      avatar: manMoussa
     }
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-green-50/30 to-orange-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-light rounded-xl flex items-center justify-center shadow-medium">
                 <Store className="h-6 w-6 text-white" />
               </div>
               <div>
@@ -104,7 +110,7 @@ const Index = () => {
       </section>
 
       {/* Testimonials Section */}
-      <section className="py-16 px-4 bg-white/50">
+      <section className="py-16 px-4 bg-white/60 backdrop-blur-sm">
         <div className="container mx-auto max-w-6xl">
           <div className="text-center mb-12">
             <h3 className="text-3xl font-bold text-foreground mb-4">
@@ -117,25 +123,34 @@ const Index = () => {
 
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map((testimonial, index) => (
-              <Card key={index} className="bg-white border-0 shadow-md hover:shadow-lg transition-shadow">
+              <Card key={index} className="bg-white/90 border-0 shadow-medium hover:shadow-strong transition-all duration-300 backdrop-blur-sm">
                 <CardContent className="p-6">
                   <div className="flex items-center gap-1 mb-4">
                     {[...Array(testimonial.rating)].map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-secondary text-secondary" />
                     ))}
                   </div>
-                  <p className="text-muted-foreground mb-4 italic">
+                  <p className="text-muted-foreground mb-6 italic text-sm leading-relaxed">
                     "{testimonial.text}"
                   </p>
                   <div className="flex items-center justify-between">
-                    <div>
-                      <p className="font-semibold text-foreground">{testimonial.name}</p>
-                      <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                        <MapPin className="h-3 w-3" />
-                        {testimonial.location}
+                    <div className="flex items-center gap-3">
+                      <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-primary/20">
+                        <img 
+                          src={testimonial.avatar} 
+                          alt={testimonial.name}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div>
+                        <p className="font-semibold text-foreground text-sm">{testimonial.name}</p>
+                        <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                          <MapPin className="h-3 w-3" />
+                          {testimonial.location}
+                        </div>
                       </div>
                     </div>
-                    <Badge variant="secondary" className="bg-primary/10 text-primary">
+                    <Badge variant="secondary" className="bg-primary/10 text-primary text-xs">
                       {testimonial.product}
                     </Badge>
                   </div>

@@ -17,16 +17,16 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 222.2 84% 4.9%;
 
-    /* Louma Link Green Theme */
-    --primary: 142 76% 36%;
+    /* Louma Link Green Theme - Darker */
+    --primary: 142 76% 32%;
     --primary-foreground: 0 0% 100%;
-    --primary-light: 142 69% 58%;
-    --primary-dark: 142 84% 28%;
+    --primary-light: 142 69% 52%;
+    --primary-dark: 142 84% 24%;
 
-    /* Orange/Beige Accent */
-    --secondary: 43 96% 56%;
+    /* Orange/Beige Accent - Darker */
+    --secondary: 43 96% 48%;
     --secondary-foreground: 0 0% 100%;
-    --secondary-light: 48 100% 67%;
+    --secondary-light: 48 100% 58%;
 
     --muted: 60 4.8% 95.9%;
     --muted-foreground: 25 5.3% 44.7%;

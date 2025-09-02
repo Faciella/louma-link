@@ -97,9 +97,9 @@ const Tracabilite = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-green-50/30 to-orange-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button
@@ -112,8 +112,8 @@ const Tracabilite = () => {
               Retour
             </Button>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center">
-                <Leaf className="h-5 w-5 text-white" />
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center shadow-medium">
+                <Truck className="h-5 w-5 text-white" />
               </div>
               <h1 className="text-xl font-bold text-foreground">Traçabilité du produit</h1>
             </div>

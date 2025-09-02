@@ -16,6 +16,12 @@ import {
   Filter
 } from "lucide-react";
 import { useState } from "react";
+import milletImg from "@/assets/millet.jpg";
+import tomatoesImg from "@/assets/tomatoes.jpg";
+import riceImg from "@/assets/rice.jpg";
+import vegetablesImg from "@/assets/vegetables.jpg";
+import cornImg from "@/assets/corn.jpg";
+import carrotsOnionsImg from "@/assets/carrots-onions.jpg";
 
 const Acheter = () => {
   const navigate = useNavigate();
@@ -38,7 +44,7 @@ const Acheter = () => {
       location: "Thiès",
       price: "450 FCFA/kg",
       date: "Il y a 2 jours",
-      image: "/api/placeholder/300/200",
+      image: riceImg,
       seller: "Amadou Diallo",
       description: "Riz cultivé sans pesticides, récolte récente"
     },
@@ -50,33 +56,57 @@ const Acheter = () => {
       location: "Niayes",
       price: "300 FCFA/kg",
       date: "Il y a 1 jour",
-      image: "/api/placeholder/300/200",
+      image: tomatoesImg,
       seller: "Fatou Seck",
       description: "Tomates de saison, parfaites pour la transformation"
     },
     {
       id: 3,
-      name: "Mangues Kent",
-      category: "Fruits",
-      quantity: "100 kg", 
+      name: "Mil doré premium",
+      category: "Céréales",
+      quantity: "300 kg", 
       location: "Casamance",
-      price: "800 FCFA/kg",
+      price: "400 FCFA/kg",
       date: "Il y a 3 heures",
-      image: "/api/placeholder/300/200",
+      image: milletImg,
       seller: "Moussa Ba",
-      description: "Mangues sucrées, calibre export"
+      description: "Mil de haute qualité, idéal pour la transformation"
     },
     {
       id: 4,
-      name: "Oignons violets",
+      name: "Légumes variés",
       category: "Légumes",
-      quantity: "300 kg",
+      quantity: "150 kg",
       location: "Podor",
       price: "250 FCFA/kg", 
       date: "Il y a 5 heures",
-      image: "/api/placeholder/300/200",
+      image: vegetablesImg,
       seller: "Aïssatou Diop",
-      description: "Oignons de conservation, très bonne qualité"
+      description: "Mélange de légumes frais de saison"
+    },
+    {
+      id: 5,
+      name: "Maïs grain sec",
+      category: "Céréales",
+      quantity: "400 kg",
+      location: "Kaffrine",
+      price: "350 FCFA/kg", 
+      date: "Il y a 1 jour",
+      image: cornImg,
+      seller: "Omar Ndiaye",
+      description: "Maïs de qualité supérieure, bien conservé"
+    },
+    {
+      id: 6,
+      name: "Carottes et oignons",
+      category: "Légumes",
+      quantity: "250 kg",
+      location: "Louga",
+      price: "280 FCFA/kg", 
+      date: "Il y a 4 heures",
+      image: carrotsOnionsImg,
+      seller: "Binta Fall",
+      description: "Carottes et oignons frais, directement du champ"
     }
   ];
 
@@ -92,9 +122,9 @@ const Acheter = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-green-50/30 to-orange-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button
@@ -107,7 +137,7 @@ const Acheter = () => {
               Retour
             </Button>
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center">
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center shadow-medium">
                 <Eye className="h-5 w-5 text-white" />
               </div>
               <h1 className="text-xl font-bold text-foreground">Acheter des produits</h1>
@@ -143,13 +173,13 @@ const Acheter = () => {
               return (
                 <Card
                   key={category.name}
-                  className={`cursor-pointer transition-all duration-200 hover:shadow-md ${
-                    isSelected ? 'ring-2 ring-primary bg-primary/5' : 'hover:bg-white/80'
+                  className={`cursor-pointer transition-all duration-200 hover:shadow-medium backdrop-blur-sm ${
+                    isSelected ? 'ring-2 ring-primary bg-primary/10 shadow-medium' : 'hover:bg-white/80 bg-white/60'
                   }`}
                   onClick={() => setSelectedCategory(isSelected ? null : category.name)}
                 >
                   <CardContent className="p-4 text-center">
-                    <div className={`w-12 h-12 ${category.color} rounded-xl flex items-center justify-center mx-auto mb-3`}>
+                    <div className={`w-12 h-12 ${category.color} rounded-xl flex items-center justify-center mx-auto mb-3 shadow-soft`}>
                       <Icon className="h-6 w-6 text-white" />
                     </div>
                     <p className="font-medium text-sm">{category.name}</p>
@@ -163,14 +193,13 @@ const Acheter = () => {
         {/* Products Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProducts.map((product) => (
-            <Card key={product.id} className="hover:shadow-lg transition-shadow bg-white">
-              <div className="aspect-video bg-gradient-to-br from-primary/5 to-secondary/5 flex items-center justify-center">
-                <div className="text-center text-muted-foreground">
-                  <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <Wheat className="h-8 w-8 text-primary" />
-                  </div>
-                  <p className="text-sm">Photo du produit</p>
-                </div>
+            <Card key={product.id} className="hover:shadow-strong transition-all duration-300 bg-white/90 backdrop-blur-sm border-0 shadow-medium">
+              <div className="aspect-video overflow-hidden rounded-t-lg">
+                <img 
+                  src={product.image} 
+                  alt={product.name}
+                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                />
               </div>
               
               <CardHeader className="pb-3">
@@ -180,7 +209,7 @@ const Acheter = () => {
                     {product.category}
                   </Badge>
                 </div>
-                <p className="text-sm text-muted-foreground">{product.description}</p>
+                <p className="text-sm text-muted-foreground leading-relaxed">{product.description}</p>
               </CardHeader>
 
               <CardContent className="pt-0">
@@ -206,7 +235,7 @@ const Acheter = () => {
 
                 <Button
                   onClick={() => handleContactSeller(product.id)}
-                  className="w-full bg-gradient-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary text-white"
+                  className="w-full bg-gradient-to-r from-primary to-primary-light hover:from-primary-dark hover:to-primary text-white shadow-soft hover:shadow-medium transition-all duration-200"
                 >
                   Voir contact du vendeur
                 </Button>

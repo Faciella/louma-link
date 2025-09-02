@@ -78,9 +78,9 @@ const ContactVendeur = () => {
 
   if (paymentStep === 'success') {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-background via-green-50/30 to-orange-50/20">
+      <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
         {/* Header */}
-        <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50">
+        <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
           <div className="container mx-auto px-4 py-4">
             <div className="flex items-center gap-4">
               <Button
@@ -92,7 +92,12 @@ const ContactVendeur = () => {
                 <ArrowLeft className="h-4 w-4" />
                 Retour aux produits
               </Button>
-              <h1 className="text-xl font-bold text-foreground">Contact du vendeur</h1>
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center shadow-medium">
+                  <Shield className="h-5 w-5 text-white" />
+                </div>
+                <h1 className="text-xl font-bold text-foreground">Contact du vendeur</h1>
+              </div>
             </div>
           </div>
         </header>
@@ -159,9 +164,9 @@ const ContactVendeur = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-green-50/30 to-orange-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
       {/* Header */}
-      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50">
+      <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center gap-4">
             <Button
@@ -173,7 +178,12 @@ const ContactVendeur = () => {
               <ArrowLeft className="h-4 w-4" />
               Retour
             </Button>
-            <h1 className="text-xl font-bold text-foreground">Contacter le vendeur</h1>
+            <div className="flex items-center gap-3">
+              <div className="w-8 h-8 bg-gradient-to-br from-primary to-primary-light rounded-lg flex items-center justify-center shadow-medium">
+                <Shield className="h-5 w-5 text-white" />
+              </div>
+              <h1 className="text-xl font-bold text-foreground">Contacter le vendeur</h1>
+            </div>
           </div>
         </div>
       </header>
