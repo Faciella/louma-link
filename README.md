@@ -1,22 +1,22 @@
-# Welcome to your Lovable project
+# Welcome to your Mlouma project
 
 ## Project info
 
-**URL**: https://lovable.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530
+**URL**: https://mlouma.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530
 
 ## How can I edit this code?
 
 There are several ways of editing your application.
 
-**Use Lovable**
+**Use Mlouma**
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530) and start prompting.
+Simply visit the [Mlouma Project](https://mlouma.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530) and start prompting.
 
-Changes made via Lovable will be committed automatically to this repo.
+Changes made via Mlouma will be committed automatically to this repo.
 
 **Use your preferred IDE**
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Mlouma.
 
 The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
 
@@ -62,12 +62,12 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530) and click on Share -> Publish.
+Simply open [Mlouma](https://mlouma.dev/projects/8dd8eec7-b063-40fc-b600-5d44f60a9530) and click on Share -> Publish.
 
-## Can I connect a custom domain to my Lovable project?
+## Can I connect a custom domain to my Mlouma project?
 
 Yes, you can!
 
 To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Read more here: [Setting up a custom domain](https://docs.mlouma.dev/tips-tricks/custom-domain#step-by-step-guide)

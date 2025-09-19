@@ -5,15 +5,20 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useNavigate } from "react-router-dom";
-import { ArrowLeft, Upload, MapPin, Phone, Plus, Star, Zap } from "lucide-react";
+import { ArrowLeft, Upload, MapPin, Phone, Plus, Star, Zap, X } from "lucide-react";
 import { useState } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/contexts/AuthContext";
+import { useProducts } from "@/contexts/ProductsContext";
 import GeolocationPicker from "@/components/GeolocationPicker";
 import QRCodeGenerator from "@/components/QRCodeGenerator";
+import { Badge } from "@/components/ui/badge";
 
 const Vendre = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
+  const { user } = useAuth();
+  const { addProduct, products } = useProducts();
   const [formData, setFormData] = useState({
     produit: "",
     categorie: "",
@@ -27,6 +32,8 @@ const Vendre = () => {
   const [location, setLocation] = useState<{ address: string; coordinates: { lat: number; lng: number } } | null>(null);
   const [showQRCode, setShowQRCode] = useState(false);
   const [productQRData, setProductQRData] = useState<any>(null);
+  const [selectedImages, setSelectedImages] = useState<File[]>([]);
+  const [imagePreviewUrls, setImagePreviewUrls] = useState<string[]>([]);
 
   const categories = [
     "Céréales",
@@ -42,6 +49,26 @@ const Vendre = () => {
     setFormData(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleImageUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const files = event.target.files;
+    if (files) {
+      const newFiles = Array.from(files);
+      const newUrls = newFiles.map(file => URL.createObjectURL(file));
+      
+      setSelectedImages(prev => [...prev, ...newFiles]);
+      setImagePreviewUrls(prev => [...prev, ...newUrls]);
+    }
+  };
+
+  const removeImage = (index: number) => {
+    setSelectedImages(prev => prev.filter((_, i) => i !== index));
+    setImagePreviewUrls(prev => {
+      const newUrls = [...prev];
+      URL.revokeObjectURL(newUrls[index]);
+      return newUrls.filter((_, i) => i !== index);
+    });
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -55,11 +82,38 @@ const Vendre = () => {
       return;
     }
 
+    if (!user) {
+      toast({
+        title: "Non connecté",
+        description: "Vous devez être connecté pour publier une annonce.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    // Save product to context
+    const productData = {
+      name: formData.produit,
+      category: formData.categorie,
+      quantity: formData.quantite,
+      location: formData.localisation,
+      address: formData.adresse,
+      price: formData.prix,
+      description: formData.description,
+      phone: formData.telephone,
+      sellerId: user.id,
+      sellerName: user.name,
+      images: imagePreviewUrls,
+      coordinates: location?.coordinates
+    };
+
+    addProduct(productData);
+
     // Generate QR code data for traceability
     const productId = `PR${Date.now()}`;
     const qrData = {
       origin: location?.address || formData.localisation,
-      producer: "Vendeur", // In real app, get from user profile
+      producer: user.name,
       harvestDate: new Date().toLocaleDateString('fr-FR'),
       treatments: ["Culture biologique"], // Mock data
       coordinates: location?.coordinates
@@ -80,7 +134,7 @@ const Vendre = () => {
 
     // Redirection après succès
     setTimeout(() => {
-      navigate('/');
+      navigate('/profile');
     }, 5000);
   };
 
@@ -239,16 +293,51 @@ const Vendre = () => {
 
                   {/* Photo Upload */}
                   <div className="space-y-2">
-                    <Label>Photo du produit</Label>
+                    <Label>Photos du produit</Label>
                     <div className="border-2 border-dashed border-muted-foreground/25 rounded-lg p-8 text-center">
                       <Upload className="h-12 w-12 text-muted-foreground mx-auto mb-4" />
                       <p className="text-sm text-muted-foreground mb-2">
                         Glissez vos photos ici ou cliquez pour parcourir
                       </p>
-                      <Button variant="outline" type="button">
+                      <input
+                        type="file"
+                        multiple
+                        accept="image/*"
+                        onChange={handleImageUpload}
+                        className="hidden"
+                        id="image-upload"
+                      />
+                      <Button 
+                        variant="outline" 
+                        type="button"
+                        onClick={() => document.getElementById('image-upload')?.click()}
+                      >
                         Choisir des fichiers
                       </Button>
                     </div>
+                    
+                    {/* Image Previews */}
+                    {imagePreviewUrls.length > 0 && (
+                      <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
+                        {imagePreviewUrls.map((url, index) => (
+                          <div key={index} className="relative group">
+                            <img
+                              src={url}
+                              alt={`Preview ${index + 1}`}
+                              className="w-full h-32 object-cover rounded-lg border"
+                            />
+                            <Button
+                              variant="destructive"
+                              size="sm"
+                              className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                              onClick={() => removeImage(index)}
+                            >
+                              <X className="h-4 w-4" />
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    )}
                   </div>
 
                   {/* Submit Button */}
@@ -342,6 +431,7 @@ const Vendre = () => {
             </Card>
           </div>
         </div>
+
       </div>
     </div>
   );

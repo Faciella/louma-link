@@ -3,12 +3,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useNavigate } from "react-router-dom";
 import { ShoppingCart, Store, Star, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import AuthModal from "@/components/AuthModal";
+import { User, LogOut } from "lucide-react";
 import farmerAmadou from "@/assets/farmer-amadou.jpg";
 import womanFatou from "@/assets/woman-fatou.jpg";
 import manMoussa from "@/assets/man-moussa.jpg";
+import vegetablesImg from "@/assets/vegetables.jpg";
+import riceImg from "@/assets/rice.jpg";
 
 const Index = () => {
   const navigate = useNavigate();
+  const { isAuthenticated, user, logout } = useAuth();
+  const [showAuthModal, setShowAuthModal] = useState(false);
+  const [redirectTo, setRedirectTo] = useState<string | undefined>();
 
   const testimonials = [
     {
@@ -37,8 +46,24 @@ const Index = () => {
     }
   ];
 
+  const handleCardClick = (path: string) => {
+    if (isAuthenticated) {
+      // Always redirect to appropriate dashboard based on user type and card clicked
+      if (path === '/acheter') {
+        navigate('/buyer/marketplace');
+      } else if (path === '/vendre') {
+        navigate('/vendor/produits');
+      } else {
+        navigate(path);
+      }
+    } else {
+      setRedirectTo(path);
+      setShowAuthModal(true);
+    }
+  };
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-background via-agricultural/5 to-secondary/5">
+    <div className="min-h-screen bg-gradient-to-br from-green-50 via-blue-50 to-yellow-50">
       {/* Header */}
       <header className="bg-white/95 backdrop-blur-sm border-b sticky top-0 z-50 shadow-soft">
         <div className="container mx-auto px-4 py-4">
@@ -51,6 +76,36 @@ const Index = () => {
                 <h1 className="text-xl font-bold text-foreground">Louma Link</h1>
                 <p className="text-sm text-muted-foreground">Le marché en poche, partout au Sénégal</p>
               </div>
+            </div>
+            
+            <div className="flex items-center gap-3">
+              {isAuthenticated && user ? (
+                <>
+                  <div className="text-right">
+                    <p className="text-sm font-medium text-foreground">{user.name}</p>
+                    <p className="text-xs text-muted-foreground">{user.type === 'seller' ? 'Vendeur' : 'Acheteur'}</p>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={logout}
+                    className="flex items-center gap-2"
+                  >
+                    <LogOut className="h-4 w-4" />
+                    Se déconnecter
+                  </Button>
+                </>
+              ) : (
+                <Button
+                  variant="default"
+                  size="sm"
+                  onClick={() => setShowAuthModal(true)}
+                  className="flex items-center gap-2"
+                >
+                  <User className="h-4 w-4" />
+                  Se connecter
+                </Button>
+              )}
             </div>
           </div>
         </div>
@@ -71,10 +126,14 @@ const Index = () => {
           {/* Action Cards */}
           <div className="grid md:grid-cols-2 gap-6 max-w-2xl mx-auto mb-16">
             <Card 
-              className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-primary/50 bg-white/80 backdrop-blur-sm"
-              onClick={() => navigate('/acheter')}
+              className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-primary/50 bg-green-50/80 backdrop-blur-sm relative overflow-hidden active:scale-95 hover:scale-105 hover:-translate-y-2 transform"
+              onClick={() => handleCardClick('/acheter')}
             >
-              <CardContent className="p-8 text-center">
+              <div 
+                className="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity duration-300"
+                style={{ backgroundImage: `url(${vegetablesImg})` }}
+              />
+              <CardContent className="p-8 text-center relative z-10">
                 <div className="w-16 h-16 bg-gradient-to-br from-primary to-primary-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
                   <ShoppingCart className="h-8 w-8 text-white" />
                 </div>
@@ -89,10 +148,14 @@ const Index = () => {
             </Card>
 
             <Card 
-              className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-secondary/50 bg-white/80 backdrop-blur-sm"
-              onClick={() => navigate('/vendre')}
+              className="group hover:shadow-lg transition-all duration-300 cursor-pointer border-2 hover:border-secondary/50 bg-green-50/80 backdrop-blur-sm relative overflow-hidden active:scale-95 hover:scale-105 hover:-translate-y-2 transform"
+              onClick={() => handleCardClick('/vendre')}
             >
-              <CardContent className="p-8 text-center">
+              <div 
+                className="absolute inset-0 bg-cover bg-center opacity-30 group-hover:opacity-40 transition-opacity duration-300"
+                style={{ backgroundImage: `url(${riceImg})` }}
+              />
+              <CardContent className="p-8 text-center relative z-10">
                 <div className="w-16 h-16 bg-gradient-to-br from-secondary to-secondary-light rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
                   <Store className="h-8 w-8 text-white" />
                 </div>
@@ -203,6 +266,13 @@ const Index = () => {
           </div>
         </div>
       </footer>
+
+      {/* Auth Modal */}
+      <AuthModal 
+        isOpen={showAuthModal} 
+        onClose={() => setShowAuthModal(false)} 
+        redirectTo={redirectTo}
+      />
     </div>
   );
 };
